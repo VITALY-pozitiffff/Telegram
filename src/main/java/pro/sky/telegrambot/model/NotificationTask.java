@@ -1,6 +1,5 @@
 package pro.sky.telegrambot.model;
 
-import jdk.jfr.DataAmount;
 import lombok.Data;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
@@ -35,4 +34,38 @@ public class NotificationTask {
     @LastModifiedDate
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    public void setChatId(String chatId) {
+        this.chatId = chatId;
+    }
+
+    public void setMessageText(String messageText) {
+        this.messageText = messageText;
+    }
+
+    public void setScheduledTime(LocalDateTime scheduledTime) {
+        this.scheduledTime = scheduledTime;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+
+
+    public String getChatId() {
+        return chatId;
+    }
+
+    public String getMessageText() {
+        return messageText;
+    }
+
+
+
+
+
+
+
+
 }
