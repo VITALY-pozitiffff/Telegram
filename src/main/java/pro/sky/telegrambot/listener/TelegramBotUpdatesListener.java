@@ -42,16 +42,16 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
 
             Pattern pattern = Pattern.compile("(\\d{2}\\.\\d{2}\\.\\d{4}\\s\\d{2}:\\d{2})\\s+(.*)");
             Matcher matcher = pattern.matcher(userText.trim());
-
+            userText.trim();
+            System.out.println(userText);
             if (matcher.matches()) {
                 String dateTimeStr = matcher.group(1);
                 String reminderText = matcher.group(2);
 
 
-                LocalDateTime scheduledTime = LocalDateTime.parse(
-                        dateTimeStr,
-                        DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
+                LocalDateTime scheduledTime = LocalDateTime.parse(dateTimeStr, DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm")
                 );
+
 
 
                 NotificationTask task = new NotificationTask();
@@ -71,7 +71,7 @@ public class TelegramBotUpdatesListener implements UpdatesListener {
                 SendMessage errorResponse = new SendMessage(update.message().chat().id(),
                         "Сообщение не соответствует формату!\n" +
                                 "Правильный формат:\n" +
-                                "`DD.MM.YYYY HH:MM Текст напоминания`");
+                                "DD.MM.YYYY HH:MM Текст напоминания`");
                 telegramBot.execute(errorResponse);
             }
         });

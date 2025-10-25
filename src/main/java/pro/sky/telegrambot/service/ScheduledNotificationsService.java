@@ -23,12 +23,10 @@ public class ScheduledNotificationsService {
     @Autowired
     private NotificationsSenderService notificationsSenderService;
 
-    // Шедулер выполняется каждые 1 минуты
     @Scheduled(cron = "0 0/1 * * * ?")
     public void checkAndSendNotifications() {
         log.info("Запуск проверки уведомлений...");
 
-        // Берём текущее время и обрезаем до минут
         LocalDateTime now = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
 
         List<NotificationTask> tasksToNotify = notificationTaskRepository.findByScheduledTime(now);

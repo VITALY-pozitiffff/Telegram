@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_notification_task_table # Уникальный идентификатор набора изменений
+      author: your_name_here             # Ваш никнейм или псевдоним
+      context: dev, prod                 # Можно задать контексты выполнения (например, development и production)
+      dbms: postgresql                   # Поддерживаемые СУБД (можно удалить, если поддерживает все типы)
+      changes:
+        - createTable:
+            tableName: notification_task # Название создаваемой таблицы
+            columns:
+              - column:
+                  name: id                 # Первичный ключ
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true       # Устанавливаем первичный ключ
+                    nullable: false        # Значение обязательно
+              - column:
+                  name: chat_id           # Идентификатор чата
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false        # Обязательное поле
+              - column:
+                  name: message_text      # Текст уведомления
+                  type: TEXT               # Тип для длинного текста
+                  constraints:
+                    nullable: false        # Обязательно заполнить
+              - column:
+                  name: scheduled_time     # Дата и время отправки
+                  type: TIMESTAMP          # Используется для хранения даты-времени
+                  constraints:
+                    nullable: false        # Обязательно заполнить
+              - column:
+                  name: created_at        # Время создания записи
+                  type: TIMESTAMP          # Хранит дату и время создания
+                  defaultValueComputed: CURRENT_TIMESTAMP # Автоматически вставляется текущее время
+                  constraints:
+                    nullable: false        # Всегда заполнено
+              - column:
+                  name: updated_at        # Время последнего обновления записи
+                  type: TIMESTAMP          # Хранит дату и время последнего изменения
+                  defaultValueComputed: CURRENT_TIMESTAMP # Автоматически вставляется текущее время
+                  constraints:
+                    nullable: false        # Всегда заполнено
+      rollback:
+        dropTable:
+          tableName: notification
